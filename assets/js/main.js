@@ -58,5 +58,23 @@ function resetForm() {
     document.getElementById("id").disabled = false;
 }
 
+function deleteProduct(index) {
+    if(confirm("Bạn chắc chắn muốn xóa sản phẩm này?")) {
+        products.splice(index, 1);
+        renderProducts();
+    }
+}
+
+function editProduct(index) {
+    let p = products[index];
+    document.getElementById("id").value = p.id;
+    document.getElementById("name").value = p.name;
+    document.getElementById("price").value = p.price;
+    document.getElementById("image").value = p.image;
+
+    // Khóa ID lại khi sửa
+    document.getElementById("id").disabled = true;
+}
+
 // Chạy hàm khi tải trang
 renderProducts();
