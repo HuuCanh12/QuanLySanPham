@@ -1,5 +1,5 @@
-body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
-.container { width: 80%; margin: 20px auto; background: #fff; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
-th { background-color: #333; color: #fff; }
+.form-group { display: flex; gap: 10px; margin-bottom: 20px; }
+input { padding: 10px; border: 1px solid #ccc; flex: 1; }
+button { padding: 10px 20px; cursor: pointer; border: none; color: white; }
+.btn-save { background-color: #28a745; }
+.btn-save:hover { background-color: #218838; }
