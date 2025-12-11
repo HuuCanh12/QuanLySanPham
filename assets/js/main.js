@@ -4,5 +4,26 @@ let products = [
 ];
 
 function renderProducts() {
-    console.log("Đang render danh sách...");
+    const tableBody = document.getElementById("table-body");
+    let htmlContent = "";
+
+    products.forEach((product, index) => {
+        htmlContent += `
+            <tr>
+                <td>${product.id}</td>
+                <td>${product.name}</td>
+                <td>${product.price}</td>
+                <td><img src="${product.image}" alt="Img"></td>
+                <td>
+                    <button onclick="editProduct(${index})">Sửa</button>
+                    <button onclick="deleteProduct(${index})">Xóa</button>
+                </td>
+            </tr>
+        `;
+    });
+
+    tableBody.innerHTML = htmlContent;
 }
+
+// Chạy hàm khi tải trang
+renderProducts();
