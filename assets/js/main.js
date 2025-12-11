@@ -25,5 +25,38 @@ function renderProducts() {
     tableBody.innerHTML = htmlContent;
 }
 
+function handleSave() {
+    // 1. Lấy dữ liệu
+    let id = document.getElementById("id").value;
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+    let image = document.getElementById("image").value;
+
+    if(!id || !name) { alert("Vui lòng nhập ID và Tên!"); return; }
+
+    // 2. Kiểm tra tồn tại
+    let index = products.findIndex(p => p.id == id);
+
+    if (index >= 0) {
+        // Update
+        products[index] = { id, name, price, image };
+    } else {
+        // Create
+        products.push({ id, name, price, image });
+    }
+
+    // 3. Render lại & Reset form
+    renderProducts();
+    resetForm();
+}
+
+function resetForm() {
+    document.getElementById("id").value = "";
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("image").value = "";
+    document.getElementById("id").disabled = false;
+}
+
 // Chạy hàm khi tải trang
 renderProducts();
